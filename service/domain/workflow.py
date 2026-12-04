@@ -1,9 +1,9 @@
 """Caption archivist operations and delivery checkpoints."""
-from . import catalog, languages, retrieval, rights
+from . import catalog, languages, release, retrieval, rights
 
 
 def configure(db):
-    for definition in catalog.DDL + rights.DDL + languages.DDL:
+    for definition in catalog.DDL + rights.DDL + languages.DDL + release.DDL:
         db.execute(definition)
     db.execute(
         """CREATE TABLE IF NOT EXISTS clearance(
@@ -149,4 +149,10 @@ ACTIONS = {
     "eligible-languages": retrieval.matching_languages, "reserve-delivery": reserve_delivery,
     "verify-delivery": verify_delivery, "revocation-report": revoke_report,
     "expiry-report": expiry_report, "authorized-count": retrieval.authorized_count,
+    "stage-alias-review": release.stage_review, "confirm-alias-queries": release.confirm_queries,
+    "launch-aliases": release.launch, "drop-alias-candidates": release.drop_candidates,
+    "alias-review-state": release.review_state,
 }
+
+# A retried go-live must not publish the dictionary twice.
+REPLAY_ACTIONS = ("launch-aliases",)

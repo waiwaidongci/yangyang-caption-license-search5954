@@ -44,11 +44,7 @@ def current_version(db, selected):
     return row["version"] if row else 0
 
 
-def update_aliases(db, selected, expected, pairs):
-    selected = locale(selected)
-    version = current_version(db, selected)
-    if type(expected) is not int or version != expected:
-        raise ValueError("Dictionary version changed")
+def checked_pairs(pairs):
     if not isinstance(pairs, list) or not 1 <= len(pairs) <= 100:
         raise ValueError("Specify 1–100 alias pairs")
     staged = {}
@@ -62,6 +58,15 @@ def update_aliases(db, selected, expected, pairs):
         staged[before[0]] = after[0]
     if set(staged) & set(staged.values()):
         raise ValueError("Aliases must point directly to canonical tokens")
+    return staged
+
+
+def update_aliases(db, selected, expected, pairs):
+    selected = locale(selected)
+    version = current_version(db, selected)
+    if type(expected) is not int or version != expected:
+        raise ValueError("Dictionary version changed")
+    staged = checked_pairs(pairs)
     db.execute("DELETE FROM locale_alias WHERE locale=?", (selected,))
     db.executemany("INSERT INTO locale_alias VALUES(?,?,?,?)",
                    ((selected, before, after, version + 1) for before, after in staged.items()))

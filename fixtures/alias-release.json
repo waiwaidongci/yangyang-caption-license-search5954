@@ -1,0 +1,134 @@
+[
+  {
+    "action": "stage-caption",
+    "data": {
+      "asset": "reed-fr",
+      "film": "reed-bank",
+      "language": "fr",
+      "script": "latin",
+      "source": "ingest-440",
+      "cue_count": 622,
+      "quality": 92,
+      "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "add-titles",
+    "data": {
+      "asset": "reed-fr",
+      "titles": [
+        {
+          "locale": "en",
+          "title": "Reed Bank"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "publish-caption",
+    "data": {
+      "asset": "reed-fr",
+      "revision": 1
+    },
+    "expect": {
+      "state": "published"
+    }
+  },
+  {
+    "action": "stage-alias-review",
+    "data": {
+      "batch": "spring-aliases",
+      "locale": "en",
+      "aliases": [
+        {
+          "term": "marsh",
+          "canonical": "reed"
+        }
+      ],
+      "queries": [
+        {
+          "query": "marsh",
+          "expect": {
+            "asset": "reed-fr",
+            "title": "Reed Bank",
+            "terms": ["reed"]
+          }
+        },
+        {
+          "query": "bank"
+        }
+      ]
+    },
+    "expect": {
+      "base_version": 0,
+      "candidates": 1
+    }
+  },
+  {
+    "action": "launch-aliases",
+    "data": {
+      "batch": "spring-aliases"
+    },
+    "expect": {
+      "version": 1,
+      "fulfilled": 1,
+      "published": true
+    }
+  },
+  {
+    "action": "launch-aliases",
+    "data": {
+      "batch": "spring-aliases"
+    },
+    "expect": {
+      "version": 1,
+      "published": false
+    }
+  },
+  {
+    "action": "alias-review-state",
+    "data": {
+      "batch": "spring-aliases"
+    },
+    "expect": {
+      "dictionary_version": 1,
+      "pending_review": ["bank"]
+    }
+  },
+  {
+    "action": "drop-alias-candidates",
+    "data": {
+      "batch": "spring-aliases",
+      "terms": ["marsh"]
+    },
+    "expect": {
+      "dropped": ["marsh"]
+    }
+  },
+  {
+    "action": "launch-aliases",
+    "data": {
+      "batch": "spring-aliases"
+    },
+    "expect": {
+      "version": 2,
+      "fulfilled": 0,
+      "published": true
+    }
+  },
+  {
+    "action": "alias-state",
+    "data": {
+      "locale": "en"
+    },
+    "expect": {
+      "version": 2
+    }
+  }
+]
