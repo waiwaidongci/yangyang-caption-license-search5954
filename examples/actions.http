@@ -1,0 +1,23 @@
+@base = http://127.0.0.1:19417
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-caption
+Content-Type: application/json
+
+{
+  "asset": "reed-fr",
+  "film": "reed-bank",
+  "language": "fr",
+  "script": "latin",
+  "source": "ingest-440",
+  "cue_count": 622,
+  "quality": 92,
+  "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

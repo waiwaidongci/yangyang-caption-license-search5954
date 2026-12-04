@@ -1,0 +1,263 @@
+[
+  {
+    "action": "stage-caption",
+    "data": {
+      "asset": "reed-fr",
+      "film": "reed-bank",
+      "language": "fr",
+      "script": "latin",
+      "source": "ingest-440",
+      "cue_count": 622,
+      "quality": 92,
+      "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "add-titles",
+    "data": {
+      "asset": "reed-fr",
+      "titles": [
+        {
+          "locale": "en",
+          "title": "Reed Bank"
+        },
+        {
+          "locale": "fr",
+          "title": "Rive des Roseaux"
+        },
+        {
+          "locale": "fr",
+          "title": "..."
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2
+    }
+  },
+  {
+    "action": "publish-caption",
+    "data": {
+      "asset": "reed-fr",
+      "revision": 1
+    },
+    "expect": {
+      "state": "published"
+    }
+  },
+  {
+    "action": "replace-aliases",
+    "data": {
+      "locale": "en",
+      "expected_version": 0,
+      "aliases": [
+        {
+          "term": "marsh",
+          "canonical": "reed"
+        }
+      ]
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "search-captions",
+    "data": {
+      "query": "marsh",
+      "locale": "en-CA",
+      "fallback_locale": "fr",
+      "subtitle": "fr",
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-12",
+      "end": "2027-02-15"
+    },
+    "expect": {
+      "status": "nothing_licensed"
+    }
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "C-18",
+      "asset": "reed-fr",
+      "revision": 1,
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-01",
+      "end": "2027-03-01",
+      "reference": "Screening memo 18"
+    },
+    "expect": {
+      "permission_version": 1
+    }
+  },
+  {
+    "action": "search-captions",
+    "data": {
+      "query": "marsh",
+      "locale": "en-CA",
+      "fallback_locale": "fr",
+      "subtitle": "fr",
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-12",
+      "end": "2027-02-15"
+    },
+    "expect": {
+      "matched_assets": [
+        "reed-fr"
+      ],
+      "dictionary_versions": {
+        "en-ca": 0,
+        "en": 1,
+        "fr": 0
+      }
+    }
+  },
+  {
+    "action": "search-captions",
+    "data": {
+      "query": "marsh",
+      "locale": "en-CA",
+      "fallback_locale": "fr",
+      "subtitle": "fr",
+      "region": "US",
+      "purpose": "screening",
+      "start": "2027-02-12",
+      "end": "2027-02-15"
+    },
+    "expect": {
+      "status": "nothing_licensed"
+    }
+  },
+  {
+    "action": "reserve-delivery",
+    "data": {
+      "query": "marsh",
+      "locale": "en-CA",
+      "fallback_locale": "fr",
+      "subtitle": "fr",
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-12",
+      "end": "2027-02-15",
+      "asset": "reed-fr",
+      "receipt": "W-2"
+    },
+    "expect": {
+      "issued": true,
+      "revision": 1
+    }
+  },
+  {
+    "action": "verify-delivery",
+    "data": {
+      "receipt": "W-2",
+      "on": "2027-02-13"
+    },
+    "expect": {
+      "valid": true
+    }
+  },
+  {
+    "action": "revoke-permission",
+    "data": {
+      "grant_id": "C-18",
+      "expected_version": 1,
+      "reference": "Withdraw 18"
+    },
+    "expect": {
+      "revoked": true
+    }
+  },
+  {
+    "action": "verify-delivery",
+    "data": {
+      "receipt": "W-2",
+      "on": "2027-02-13"
+    },
+    "expect": {
+      "valid": false,
+      "reason": "license_changed"
+    }
+  },
+  {
+    "action": "stage-caption",
+    "data": {
+      "asset": "reed-fr",
+      "film": "reed-bank",
+      "language": "fr",
+      "script": "latin",
+      "source": "ingest-440",
+      "cue_count": 622,
+      "quality": 96,
+      "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_revision": 1
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "publish-caption",
+    "data": {
+      "asset": "reed-fr",
+      "revision": 2,
+      "expected_active": 1
+    },
+    "expect": {
+      "state": "published"
+    }
+  },
+  {
+    "action": "record-permission",
+    "data": {
+      "grant_id": "C-18",
+      "asset": "reed-fr",
+      "revision": 2,
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-01",
+      "end": "2027-03-01",
+      "reference": "Screening memo 21",
+      "expected_version": 2
+    },
+    "expect": {
+      "permission_version": 3
+    }
+  },
+  {
+    "action": "search-captions",
+    "data": {
+      "query": "marsh",
+      "locale": "en-CA",
+      "fallback_locale": "fr",
+      "subtitle": "fr",
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-12",
+      "end": "2027-02-15"
+    },
+    "expect": {
+      "matched_assets": [
+        "reed-fr"
+      ]
+    }
+  },
+  {
+    "action": "verify-delivery",
+    "data": {
+      "receipt": "W-2",
+      "on": "2027-02-13"
+    },
+    "expect": {
+      "valid": false,
+      "reason": "revision_changed"
+    }
+  }
+]
